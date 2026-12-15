@@ -91,6 +91,8 @@ body {
   border-bottom: 2px solid #d6d2c2;
 }
 .volumes td { padding: 3px 6px; }
+/* 見出しも中身（「デフラグ中」など）も、スマホで改行させない */
+.volumes th, .volumes td { white-space: nowrap; }
 .volumes tr.selected td { background: #316ac5; color: #fff; }
 
 /* ---------- 帯（ディスク使用量） ---------- */
@@ -194,3 +196,11 @@ button:disabled { color: #a0a0a0; border-color: #c5c2b2; cursor: default; }
 }
 .dialog-buttons { padding: 0 16px 14px; text-align: center; }
 .dialog-buttons[hidden] { display: none; }
+
+/* 「分析」「レポートの表示」はどうせ押せないので、
+   幅の狭いスマホでは隠してボタンを1行に収める（タブレット・PCでは表示） */
+@media (max-width: 599px) {
+  .wide-only { display: none; }
+  /* 表の余白を少し詰めて、幅360pxの小さめスマホでも1行に収める */
+  .volumes th, .volumes td { padding: 3px 4px; }
+}

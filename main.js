@@ -252,7 +252,7 @@
     timeMode = 'real';           // 始まりは正しい時間から
     shownPct = 0;
     modeUntil = startAt + between(5000, 10000);
-    volState.textContent = `デフラグ中 (${PHASES[phase].name})`;
+    volState.textContent = 'デフラグ中'; // 作業/休憩の区別はタブのタイトルに出ているので、ここは短く
     drawStatus(startAt);
   }
 

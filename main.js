@@ -55,6 +55,7 @@
   const closeBtn = document.getElementById('closeBtn');
   const appWindow = document.getElementById('appWindow');
   const desktopIcon = document.getElementById('desktopIcon');
+  const phaseLabel = document.getElementById('phaseLabel');
 
   // ---------- 状態 ----------
   let disk = [];         // 今のディスク（CELLS個の状態の配列）
@@ -252,7 +253,9 @@
     timeMode = 'real';           // 始まりは正しい時間から
     shownPct = 0;
     modeUntil = startAt + between(5000, 10000);
-    volState.textContent = 'デフラグ中'; // 作業/休憩の区別はタブのタイトルに出ているので、ここは短く
+    volState.textContent = 'デフラグ中'; // 状態欄は短く（スマホで改行させない）
+    // 作業か休憩かは、ウィンドウのタイトルの後ろに出す（XPの「アプリ名 - 文書名」風）
+    phaseLabel.textContent = ` - ${PHASES[phase].name}`;
     drawStatus(startAt);
   }
 
@@ -331,6 +334,7 @@
     statusEl.textContent = '(C:) 停止しました。';
     document.title = APP_NAME;
     volState.textContent = '停止';
+    phaseLabel.textContent = '';
   });
 
   // ---------- ウィンドウの閉じるボタン ----------

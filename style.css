@@ -201,6 +201,10 @@ button:disabled { color: #a0a0a0; border-color: #c5c2b2; cursor: default; }
    幅の狭いスマホでは隠してボタンを1行に収める（タブレット・PCでは表示） */
 @media (max-width: 599px) {
   .wide-only { display: none; }
-  /* 表の余白を少し詰めて、幅360pxの小さめスマホでも1行に収める */
+  /* 表の余白を少し詰めて、1行に収める */
   .volumes th, .volumes td { padding: 3px 4px; }
+}
+/* 幅360px前後の小さめスマホでは、表の文字も少しだけ小さくする */
+@media (max-width: 389px) {
+  .volumes { font-size: 12px; }
 }

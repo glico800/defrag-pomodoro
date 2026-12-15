@@ -1,0 +1,196 @@
+/* =========================================================
+   終わりなきデフラグ：見た目
+   ちょっと昔のデスクトップアプリ風。青いタイトルバー＋ベージュの本体
+   ========================================================= */
+
+* { box-sizing: border-box; min-width: 0; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  /* 壁紙っぽい背景：青空・白い雲・なだらかな緑の丘。全部グラデーションで描いている
+     （上に書いたものほど手前に重なる） */
+  background:
+    /* 雲（横長の白いぼかし） */
+    radial-gradient(ellipse 22% 5% at 22% 18%, rgba(255, 255, 255, .85), transparent 70%),
+    radial-gradient(ellipse 14% 4% at 30% 22%, rgba(255, 255, 255, .7), transparent 70%),
+    radial-gradient(ellipse 26% 6% at 72% 12%, rgba(255, 255, 255, .8), transparent 70%),
+    radial-gradient(ellipse 16% 4% at 86% 28%, rgba(255, 255, 255, .6), transparent 70%),
+    radial-gradient(ellipse 12% 3% at 50% 34%, rgba(255, 255, 255, .5), transparent 70%),
+    /* 手前の丘（左寄りの大きなふくらみ。てっぺんが明るい） */
+    radial-gradient(ellipse 120% 52% at 30% 108%, #9ad14b 0%, #5fa82f 40%, #3e8320 58%, transparent 58.4%),
+    /* 奥の丘（右側、少し暗め） */
+    radial-gradient(ellipse 90% 45% at 95% 112%, #6fb53a 0%, #3f8a22 50%, transparent 50.5%),
+    /* 空（上が濃い青、地平線に近いほど白っぽい） */
+    linear-gradient(#1f5fd8 0%, #5a96ea 45%, #a9cdf4 75%, #d6e8fb 100%);
+  font: 13px/1.4 "Tahoma", "Meiryo", "Hiragino Sans", sans-serif;
+  color: #000;
+}
+
+/* ---------- ウィンドウ ---------- */
+.window {
+  width: min(720px, 100%);
+  background: #ece9d8;               /* あの頃のベージュ */
+  border: 3px solid #0831d9;
+  border-radius: 8px 8px 0 0;
+  box-shadow: 4px 4px 12px rgba(0, 0, 0, .4);
+}
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px;
+  background: linear-gradient(#0a5fe8, #0842c0 60%, #0a3fb0);
+  color: #fff;
+  font-weight: bold;
+  border-radius: 5px 5px 0 0;
+  text-shadow: 1px 1px 0 #00137a;
+}
+
+.title { display: flex; align-items: center; gap: 5px; }
+.app-icon { flex: none; filter: drop-shadow(0 0 1px rgba(255, 255, 255, .6)); }
+.winbtns { display: flex; gap: 2px; }
+.winbtn {
+  width: 21px; height: 21px;
+  display: grid; place-items: center;
+  background: linear-gradient(#3c8cf7, #1c5fd6);
+  border: 1px solid #fff;
+  border-radius: 3px;
+  font-size: 12px;
+}
+.winbtn.close { background: linear-gradient(#e4714d, #c3401c); }
+
+.menubar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 3px 8px;
+  border-bottom: 1px solid #c5c2b2;
+}
+
+.body { padding: 10px 12px 12px; }
+
+/* ---------- ボリューム一覧 ---------- */
+.volumes {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid #7f9db9;
+  margin-bottom: 12px;
+}
+.volumes th {
+  text-align: left;
+  font-weight: normal;
+  padding: 3px 6px;
+  background: #ebeadb;
+  border-right: 1px solid #c5c2b2;
+  border-bottom: 2px solid #d6d2c2;
+}
+.volumes td { padding: 3px 6px; }
+.volumes tr.selected td { background: #316ac5; color: #fff; }
+
+/* ---------- 帯（ディスク使用量） ---------- */
+.label { margin: 6px 0 3px; }
+
+.bar {
+  display: flex;
+  height: 44px;
+  background: #fff;
+  border: 1px solid #7f9db9;
+  padding: 2px;
+}
+/* 帯の中の細い縦線1本＝1マス */
+.bar i { flex: 1 1 0; }
+
+/* 4種類の状態の色 */
+.frag  { background: #e01010; }   /* 断片化したファイル（赤） */
+.cont  { background: #1e3cff; }   /* 連続したファイル（青） */
+.fixed { background: #1aa31a; }   /* 移動できないファイル（緑） */
+.free  { background: #fff; }      /* 空き領域（白） */
+
+/* ---------- ボタン ---------- */
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 10px;
+}
+button {
+  font: inherit;
+  min-width: 80px;
+  min-height: 30px;
+  padding: 3px 10px;
+  background: linear-gradient(#fff, #ece9d8);
+  border: 1px solid #003c74;
+  border-radius: 3px;
+  cursor: pointer;
+}
+button:focus-visible { outline: 1px dotted #000; outline-offset: -4px; }
+button:disabled { color: #a0a0a0; border-color: #c5c2b2; cursor: default; }
+
+/* ---------- 凡例 ---------- */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.sw {
+  display: inline-block;
+  width: 12px; height: 12px;
+  margin-right: 4px;
+  vertical-align: -2px;
+  border: 1px solid #555;
+}
+
+/* ---------- ステータスバー ---------- */
+.statusbar {
+  padding: 4px 8px;
+  border-top: 1px solid #c5c2b2;
+  background: #ece9d8;
+  min-height: 2.2em;
+}
+
+/* ---------- 完了ダイアログ ---------- */
+.dialog {
+  position: fixed;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(340px, calc(100% - 32px));
+  background: #ece9d8;
+  border: 3px solid #0831d9;
+  border-radius: 8px 8px 0 0;
+  box-shadow: 4px 4px 12px rgba(0, 0, 0, .4);
+}
+.dialog[hidden] { display: none; }
+
+/* ---------- デスクトップのアイコン ---------- */
+.window[hidden] { display: none; }
+.desktop-icon {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 0;
+  width: 104px;
+  font: inherit;
+  padding: 6px 4px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  color: #fff;
+  text-shadow: 1px 1px 2px #000; /* 壁紙の上でも読めるように */
+}
+.desktop-icon:hover,
+.desktop-icon:focus-visible { background: rgba(49, 106, 197, .5); border-color: rgba(255, 255, 255, .6); outline: none; }
+.desktop-icon[hidden] { display: none; }
+.dialog-body {
+  padding: 16px;
+  white-space: pre-line;
+  /* 🥺 をカラー絵文字で出すための保険（OSごとの絵文字フォント） */
+  font-family: "Tahoma", "Meiryo", "Hiragino Sans", sans-serif, "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji";
+}
+.dialog-buttons { padding: 0 16px 14px; text-align: center; }
+.dialog-buttons[hidden] { display: none; }

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>デフラグ・ポモドーロ</title>
+  <meta name="claude:search" content="昔のパソコンのディスク最適化ツールを模した、眺めるだけのジョークアプリ「デフラグ・ポモドーロ」。開始ボタンを押すと赤い断片化ファイルが青く並び替わっていくが、25分の作業と5分の休憩を測るポモドーロタイマーで、残り時間はときどき変な値に飛ぶ。懐かしいデスクトップ風のウィンドウ画面。">
+  <!-- ===== OGP（SNSでシェアしたときの表示） =====
+       og:image / twitter:image は絶対URLでないと表示されないので、公開URLを直書きしている -->
+  <meta name="description" content="懐かしのデフラグ画面を眺めながら作業しよう！">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="デフラグ・ポモドーロ">
+  <meta property="og:title" content="デフラグ・ポモドーロ">
+  <meta property="og:description" content="懐かしのデフラグ画面を眺めながら作業しよう！">
+  <meta property="og:url" content="https://glico800.github.io/defrag-pomodoro/">
+  <meta property="og:image" content="https://glico800.github.io/defrag-pomodoro/ogp.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="デフラグ・ポモドーロ">
+  <meta name="twitter:description" content="懐かしのデフラグ画面を眺めながら作業しよう！">
+  <meta name="twitter:image" content="https://glico800.github.io/defrag-pomodoro/ogp.png">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- デフラグツール風のウィンドウ全体 -->
+  <div class="window" id="appWindow">
+    <!-- タイトルバー（飾り。ボタンは押しても何も起きない） -->
+    <div class="titlebar">
+      <span class="title">
+        <!-- アプリのアイコン（トマト）。本家ではここにアプリのアイコンが出る -->
+        <svg class="app-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <circle cx="8" cy="9.5" r="6" fill="#e5322d" stroke="#8a1410"/>
+          <ellipse cx="5.8" cy="7.6" rx="1.6" ry="1" fill="#ff9a8f"/>
+          <path d="M4.5 3.5 L8 5.5 L11.5 3.5 L10 6 H6 Z" fill="#2e8b2e"/>
+          <rect x="7.4" y="1.5" width="1.2" height="3" fill="#2e8b2e"/>
+        </svg>デフラグ・ポモドーロ
+      </span>
+      <span class="winbtns">
+        <span class="winbtn">_</span>
+        <span class="winbtn">□</span>
+        <span class="winbtn close" id="closeBtn">×</span><!-- 隠し要素：押すと懇願される -->
+      </span>
+    </div>
+
+    <!-- メニューバー（飾り） -->
+    <div class="menubar">
+      <span>ファイル(<u>F</u>)</span>
+      <span>操作(<u>A</u>)</span>
+      <span>表示(<u>V</u>)</span>
+      <span>ヘルプ(<u>H</u>)</span>
+    </div>
+
+    <div class="body">
+      <!-- ボリューム一覧（1行だけ） -->
+      <table class="volumes">
+        <thead>
+          <tr><th>ボリューム</th><th>状態</th><th>空き領域</th><th>空き領域の割合</th></tr>
+        </thead>
+        <tbody>
+          <tr class="selected">
+            <td>(C:)</td>
+            <td id="volState"></td>
+            <td>12.3 GB</td>
+            <td>21 %</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 2本の帯：デフラグ前とデフラグ後 -->
+      <div class="label">デフラグ前の推定ディスク使用量:</div>
+      <div class="bar" id="barBefore"></div>
+
+      <div class="label">デフラグ後の推定ディスク使用量:</div>
+      <div class="bar" id="barAfter"></div>
+
+      <!-- ボタン列。使えるのは「デフラグ」だけ -->
+      <div class="buttons">
+        <button type="button" disabled>分析</button>
+        <button type="button" id="startBtn">デフラグ</button>
+        <button type="button" disabled>一時停止</button>
+        <button type="button" id="stopBtn" disabled>停止</button>
+        <button type="button" disabled>レポートの表示</button>
+      </div>
+
+      <!-- 凡例 -->
+      <div class="legend">
+        <span><i class="sw frag"></i>断片化したファイル</span>
+        <span><i class="sw cont"></i>連続したファイル</span>
+        <span><i class="sw fixed"></i>移動できないファイル</span>
+        <span><i class="sw free"></i>空き領域</span>
+      </div>
+    </div>
+
+    <!-- ステータスバー：進捗と残り時間がここに出る -->
+    <div class="statusbar" id="status">デフラグを開始するには [デフラグ] をクリックしてください。</div>
+  </div>
+
+  <!-- デスクトップのアイコン（ウィンドウを閉じたときだけ出る。押すと開き直す） -->
+  <button type="button" class="desktop-icon" id="desktopIcon" hidden>
+    <!-- アイコンの絵：ハードディスクに赤・青・緑の帯、右上にトマト（ポモドーロ） -->
+    <svg viewBox="0 0 48 48" width="64" height="64" aria-hidden="true">
+      <rect x="4" y="14" width="40" height="26" rx="3" fill="#d8d8d8" stroke="#555"/>
+      <rect x="8" y="20" width="32" height="10" fill="#fff" stroke="#888"/>
+      <rect x="9" y="21" width="5" height="8" fill="#1e3cff"/>
+      <rect x="14" y="21" width="3" height="8" fill="#e01010"/>
+      <rect x="17" y="21" width="6" height="8" fill="#1e3cff"/>
+      <rect x="23" y="21" width="2" height="8" fill="#1aa31a"/>
+      <rect x="25" y="21" width="4" height="8" fill="#e01010"/>
+      <rect x="29" y="21" width="5" height="8" fill="#1e3cff"/>
+      <circle cx="38" cy="35" r="1.5" fill="#2c2"/>
+      <circle cx="36" cy="11" r="8" fill="#e5322d" stroke="#8a1410"/>
+      <path d="M32 5 l4 3 l4 -3 l-2 4 h-4z" fill="#2e8b2e"/>
+    </svg>
+    <span>デフラグ・<br>ポモドーロ</span>
+  </button>
+
+  <!-- ダイアログ。「完了しました」は自動で消える。「停止しました」は OK を押すまで消えない -->
+  <div class="dialog" id="dialog" hidden>
+    <div class="titlebar"><span class="title">デフラグ・ポモドーロ</span></div>
+    <div class="dialog-body" id="dialogText"></div>
+    <!-- OKボタン（停止したときだけ出る。押すまで閉じない） -->
+    <div class="dialog-buttons" id="dialogButtons" hidden>
+      <button type="button" id="okBtn">OK</button>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

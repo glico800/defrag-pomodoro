@@ -11,15 +11,9 @@ body {
   display: grid;
   place-items: center;
   padding: 16px;
-  /* 壁紙っぽい背景：青空・白い雲・なだらかな緑の丘。全部グラデーションで描いている
+  /* 壁紙っぽい背景：青空となだらかな緑の丘。全部グラデーションで描いている
      （上に書いたものほど手前に重なる） */
   background:
-    /* 雲（横長の白いぼかし） */
-    radial-gradient(ellipse 22% 5% at 22% 18%, rgba(255, 255, 255, .85), transparent 70%),
-    radial-gradient(ellipse 14% 4% at 30% 22%, rgba(255, 255, 255, .7), transparent 70%),
-    radial-gradient(ellipse 26% 6% at 72% 12%, rgba(255, 255, 255, .8), transparent 70%),
-    radial-gradient(ellipse 16% 4% at 86% 28%, rgba(255, 255, 255, .6), transparent 70%),
-    radial-gradient(ellipse 12% 3% at 50% 34%, rgba(255, 255, 255, .5), transparent 70%),
     /* 手前の丘（左寄りの大きなふくらみ。てっぺんが明るい） */
     radial-gradient(ellipse 120% 52% at 30% 108%, #9ad14b 0%, #5fa82f 40%, #3e8320 58%, transparent 58.4%),
     /* 奥の丘（右側、少し暗め） */
